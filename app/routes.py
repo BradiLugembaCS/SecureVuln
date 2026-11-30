@@ -3,7 +3,7 @@ from flask import Blueprint, render_template, request, redirect, url_for, flash,
 from flask_login import login_user, logout_user, login_required, current_user
 from werkzeug.security import check_password_hash
 
-from app.models import User
+from app.models import User, Vulnerability, AuditLog
 
 from app import db
 from app.models import Vulnerability
@@ -11,19 +11,41 @@ from app.models import Vulnerability
 main = Blueprint("main", __name__)
 
 
+def record_audit(action, target_id):
+    # Keep a record of who changed a vulnerability.
+    log = AuditLog(
+        user_id=current_user.id,
+        action=action,
+        target_id=target_id
+    )
+
+    db.session.add(log)
+
+
 
 @main.route("/")
 @login_required
 def home():
-    # Show the newest vulnerability reports first.
+    # Load the newest reports first.
     vulnerabilities = Vulnerability.query.order_by(
         Vulnerability.created_at.desc()
     ).all()
 
+    # Count vulnerabilities by their current status.
+    total = len(vulnerabilities)
+    open_count = sum(v.status == "Open" for v in vulnerabilities)
+    progress_count = sum(v.status == "In Progress" for v in vulnerabilities)
+    resolved_count = sum(v.status == "Resolved" for v in vulnerabilities)
+
     return render_template(
         "dashboard.html",
-        vulnerabilities=vulnerabilities
+        vulnerabilities=vulnerabilities,
+        total=total,
+        open_count=open_count,
+        progress_count=progress_count,
+        resolved_count=resolved_count
     )
+
 
 
 
@@ -100,7 +122,14 @@ def add_vulnerability():
                 created_by=current_user.id
             )
 
+            # Save the vulnerability first so it receives a database ID.
             db.session.add(vulnerability)
+            db.session.flush()
+
+            # Record who submitted the new vulnerability.
+            record_audit("CREATE", vulnerability.id)
+
+            # Save the vulnerability and its audit record together.
             db.session.commit()
 
             flash("Vulnerability added successfully.")
@@ -143,6 +172,8 @@ def edit_vulnerability(id):
             vulnerability.severity = severity
             vulnerability.status = status
 
+            #Record the edit before committing the changes.
+            record_audit("UPDATE", vulnerability.id)
             db.session.commit()
 
             flash("Vulnerability updated successfully.")
@@ -163,6 +194,10 @@ def delete_vulnerability(id):
 
     # Check that the vulnerability exists before deleting it.
     vulnerability = db.get_or_404(Vulnerability, id)
+
+
+    # Keep the vulnerability ID in the audit log before deleting it.
+    record_audit("DELETE", vulnerability.id)
 
     db.session.delete(vulnerability)
     db.session.commit()

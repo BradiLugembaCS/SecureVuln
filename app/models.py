@@ -29,6 +29,7 @@ class Vulnerability(db.Model):
     severity = db.Column(db.String(20), nullable=False)
     status = db.Column(db.String(20), nullable=False, default="Open")
     created_by = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
+    reporter = db.relationship("User", foreign_keys=[created_by])  # Link each vulnerability to the user who originally reported it.
     created_at = db.Column(
         db.DateTime, default=lambda: datetime.now(timezone.utc)
     )

@@ -81,3 +81,28 @@ The dashboard retrieves and displays vulnerability records using Jinja2 template
 **Security considerations:** Authentication checks, server-side validation, CSRF protection, safe database operations and HTML escaping.
 
 **Testing:** Verify successful submission, database storage, dashboard display, rejection of invalid inputs and restrictions on unauthenticated access.
+
+------------------------------------------------------------------------
+
+### Vulnerability Management — Update and Delete
+
+SecureVuln allows authenticated administrators and analysts to edit vulnerability reports, including their title, description, affected system, severity and remediation status.
+
+Server-side validation checks submitted data before changes are committed to the SQLite database.
+
+Vulnerability deletion is restricted to administrators. The delete route uses a POST request, checks the user's role on the server and is protected by a CSRF token.
+
+### Functional and Security Testing
+
+The following test cases were planned:
+
+- Create a vulnerability and verify database storage.
+- Display existing reports on the dashboard.
+- Update vulnerability severity and remediation status.
+- Delete a test vulnerability as an administrator.
+- Attempt deletion as an analyst and verify HTTP 403 Forbidden.
+- Submit an invalid status and verify server-side rejection.
+
+**Security considerations:** Authentication, role-based authorisation, CSRF protection, server-side validation and safe database access.
+
+**Evidence:** Screenshots 11–14 and recorded test outcomes.

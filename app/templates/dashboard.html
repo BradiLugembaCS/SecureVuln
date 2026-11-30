@@ -11,6 +11,15 @@
     <p>Welcome, {{ current_user.username }}!</p>
     <p>Your role: {{ current_user.role }}</p>
 
+    <!-- Give users a quick summary of vulnerability statuses. -->
+    <h2>Vulnerability Summary</h2>
+
+    <p>Total Vulnerabilities: {{ total }}</p>
+    <p>Open: {{ open_count }}</p>
+    <p>In Progress: {{ progress_count }}</p>
+    <p>Resolved: {{ resolved_count }}</p>
+
+
     <!-- Display messages after a successful submission. -->
     {% with messages = get_flashed_messages() %}
         {% for message in messages %}
