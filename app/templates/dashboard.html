@@ -61,7 +61,8 @@
             <td>{{ vulnerability.affected_system }}</td>
             <td>{{ vulnerability.severity }}</td>
             <td>{{ vulnerability.status }}</td>
-            <td>{{ vulnerability.created_by }}</td>
+            <!-- Show the reporter's username instead of their database ID. -->
+            <td>{{ vulnerability.reporter.username }}</td>
             <td>
                 <!-- Both roles can edit vulnerability reports. -->
                 <a href="{{ url_for('main.edit_vulnerability', id=vulnerability.id) }}">
