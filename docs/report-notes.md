@@ -106,3 +106,17 @@ The following test cases were planned:
 **Security considerations:** Authentication, role-based authorisation, CSRF protection, server-side validation and safe database access.
 
 **Evidence:** Screenshots 11–14 and recorded test outcomes.
+
+
+---------------------------------------------------
+### Threat Modelling — STRIDE
+
+The STRIDE framework was used to identify security threats affecting SecureVuln.
+
+The analysis considered user impersonation, unauthorised data modification, repudiation, information disclosure, denial of service and privilege escalation.
+
+Existing controls include password hashing, authentication, role-based access control, input validation, CSRF protection and audit logging.
+
+The analysis also identified limitations. In particular, the application does not currently implement login rate limiting or dedicated denial-of-service protection. Audit logs are stored in the same database as application records.
+
+These areas would require further consideration before deploying SecureVuln in a production environment.
