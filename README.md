@@ -82,8 +82,10 @@ HTTPS-only cookies must be enabled before production deployment.
 
 The application records important vulnerability operations, including CREATE, UPDATE and DELETE. Each audit record contains the user ID, action, affected record ID and timestamp.
 
+
 ## 5. Project Structure
 
+```
 SecureVuln/
 ├── app/
 │   ├── __init__.py
@@ -107,7 +109,7 @@ SecureVuln/
 ├── .env.example
 ├── .gitignore
 └── README.md
-
+```
 
 The `app` directory contains the Flask application, database models, routes and HTML templates. The `docs` directory contains development documentation and testing evidence.
 
