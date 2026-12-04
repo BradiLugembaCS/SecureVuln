@@ -1,0 +1,113 @@
+/* General page styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+    margin: 0;
+    padding: 30px;
+}
+
+h1, h2 {
+    color: #1e3a5f;
+}
+
+h1 {
+    margin-top: 0;
+}
+
+/* Keep the main content at a readable width */
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* Simple cards for the dashboard statistics */
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    flex: 1;
+    min-width: 140px;
+}
+
+/* Making the vulnerability table easier to read */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background-color: #1e3a5f;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f5f8;
+}
+
+/* Style buttons and links consistently */
+button, .btn {
+    background-color: #1e3a5f;
+    color: white;
+    padding: 9px 14px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+button:hover, .btn:hover {
+    background-color: #315a85;
+}
+
+/* Give forms a little breathing room */
+input, select, textarea {
+    padding: 8px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+textarea {
+    width: 100%;
+    min-height: 100px;
+}
+
+.form-box {
+    background: white;
+    max-width: 500px;
+    padding: 25px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.form-box input:not([type="hidden"]),
+.form-box select {
+    width: 100%;
+}
+
+/* Highlight important messages */
+.message {
+    background-color: #e8f1fa;
+    padding: 10px;
+    border-radius: 4px;
+    margin: 15px 0;
+}
